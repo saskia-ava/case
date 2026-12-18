@@ -1,17 +1,19 @@
 <!doctype html>
-<html lang="zh-CN">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>三国演义探索站</title>
-  <script>
-    const destination = new URL('./case/sanguo-explorer/', window.location.href);
-    destination.search = window.location.search;
-    destination.hash = window.location.hash;
-    window.location.replace(destination.href);
-  </script>
-</head>
-<body>
-  <main><a href="./case/sanguo-explorer/">打开三国演义探索站</a></main>
-</body>
-</html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>互动课件目录</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f7f5ef;color:#183932;font:17px/1.65 system-ui,"PingFang SC",sans-serif}main{max-width:990px;margin:auto;padding:clamp(30px,7vw,95px) 5vw}
+h1{font:700 clamp(32px,5vw,49px)/1.25 "Songti SC",serif;letter-spacing:.04em;margin:0 0 32px;padding-bottom:22px;border-bottom:2px solid}
+nav{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(318px,100%),1fr));gap:20px}
+a{display:block;padding:26px;background:#fffefa;color:inherit;text-decoration:none;border:1px solid #dadfd7;border-top:5px solid var(--ink);border-radius:5px}
+a:hover,a:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+small{font-weight:650;color:var(--ink)}b{float:right;font-size:24px;line-height:1.2}
+h2{font-size:clamp(21px,2.2vw,25px);margin:16px 0 6px}p{margin:0;color:#465a55;font-size:16px}
+@media(max-width:600px){a{padding:18px}nav{gap:14px}h2{margin:6px 0}h1{margin-bottom:20px}}
+</style>
+<main><h1>互动课件目录</h1><nav aria-label="选择课件">
+<a href="./sanguo/" style="--ink:#984c2e"><small>语文<b aria-hidden="true">↗</b></small><h2>三国演义探索站</h2><p>从人物关系和战役地图回到原著，比较小说与史书的记载。</p></a>
+<a href="./element-mystery/" style="--ink:#166958"><small>化学<b aria-hidden="true">↗</b></small><h2>元素剧本杀</h2><p>听取社员证词，结合实验现象，在 117 份案卷中推断元素和物质。</p></a>
+<a href="./my-school/" style="--ink:#35568b"><small>七年级英语<b aria-hidden="true">↗</b></small><h2>My School · 校园问路</h2><p>跟随英文指令在校园沙盘中找地点，再为同伴指路。</p></a>
+<a href="./english-kitchen/" style="--ink:#805b1b"><small>八年级英语<b aria-hidden="true">↗</b></small><h2>3D 英语厨房</h2><p>听懂烹饪指令，选择厨具和食材，按步骤完成两道菜。</p></a>
+</nav></main></html>
