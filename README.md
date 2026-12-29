@@ -9,6 +9,17 @@
 | [My School · 校园问路](#校园问路) | 七年级英语上册 · Unit 3 | 听懂指路对话，规划参观路线，用英语带同伴游校园 | [在线体验](https://saskia-ava.github.io/case/my-school/) |
 | [3D 英语厨房](#3d-英语厨房) | 八年级英语上册 · Unit 5 | 听指令选厨具，按顺序做菜，用感叹句评价成品 | [在线体验](https://saskia-ava.github.io/case/english-kitchen/) |
 
+## 课件制作与检查技能
+
+这两个 Codex 技能可以分别使用，也可以在制作完成后接着验收。使用时附上参考案例、教材或要检查的课件文件。
+
+| 技能目录 | 适用场景 | 调用示例 |
+| --- | --- | --- |
+| [制作课件](./courseware-build/) | 拆解案例、设计学习任务、制作互动课件并打包 | `$courseware-build` 用拼地毯讲清配方法为什么要补一个正方形，先做独立版。 |
+| [检查课件](./courseware-check/) | 实测教学内容和交互，排查故障，按要求修复并复测 | `$courseware-check` 检查学生能否靠猜答通关，再试错答、回看和重进，先列问题。 |
+
+安装时将所需的完整技能文件夹放入 `~/.codex/skills/`，保留子目录。打开新会话后可用上表的技能名调用。[查看制作流程](./courseware-build/SKILL.md) · [查看检查流程](./courseware-check/SKILL.md)
+
 ## 三国演义探索站
 
 [进入探索站](https://saskia-ava.github.io/case/sanguo/) · [查看课件文件和使用说明](./sanguo/)

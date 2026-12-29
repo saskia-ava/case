@@ -1,0 +1,4 @@
+interface:
+  display_name: "制作课件"
+  short_description: "拆解参考案例，按教材设计互动任务，制作、试改并验收交付课件"
+  default_prompt: "使用 $courseware-build，结合我给的参考和教材制作互动课件，实测后交付。"

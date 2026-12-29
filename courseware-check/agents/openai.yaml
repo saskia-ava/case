@@ -1,0 +1,4 @@
+interface:
+  display_name: "检查课件"
+  short_description: "从学生视角实测课件，排查教学与交互问题，按要求修复并复测"
+  default_prompt: "使用 $courseware-check，实际走完课件，集中列出可复现的问题、影响和建议，先别改。"
