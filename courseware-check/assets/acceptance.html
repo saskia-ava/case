@@ -1,0 +1,430 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>互动课件验收标准与记录表</title>
+<style>
+*{box-sizing:border-box}html{scroll-padding-top:18px}body{margin:0;color:#193248;background:#f3f5f5;font:16px/1.7 system-ui,"PingFang SC","Microsoft YaHei",sans-serif}header{background:#123449;color:white;border-top:6px solid #35b69a}header>div,main{width:min(1180px,94%);margin:auto}header>div{padding:34px 0}small{font-size:14px}header small{color:#a2ecd6;letter-spacing:.12em}h1{font-size:clamp(27px,4vw,42px);margin:9px 0;line-height:1.32}header p{margin:0;color:#d7eaef}main{display:grid;grid-template-columns:235px minmax(0,1fr);gap:30px;padding:28px 0 80px}nav{position:sticky;top:18px;align-self:start;max-height:95vh;overflow:auto}nav a{display:block;text-decoration:none;color:#304d63;font-size:14px;padding:7px 8px;border-left:2px solid #d8e5e6}nav a:hover,nav a:focus{background:#dbefeb;color:#006459;border-color:#008976}
+section,.sheet{background:white;padding:25px 30px;margin:0 0 20px;border:1px solid #dfe7e8;border-radius:12px;overflow-wrap:anywhere}h2{font-size:23px;line-height:1.45;margin:0 0 14px}h3{font-size:19px;margin:28px 0 14px;color:#086d62;border-top:2px solid #cee5e1;padding-top:16px}p{margin:9px 0}.point{padding-left:15px;border-left:3px solid #cae2dd}strong{color:#005f56}table{border-collapse:collapse;font-size:14px;width:100%;margin:15px 0}td,th{padding:10px 9px;border:1px solid #dce6e8;text-align:left;vertical-align:top}th{background:#e2efed;color:#165d57}td:first-child{font-weight:650;width:21%}tr:nth-child(even){background:#fafbfb}
+article{border-bottom:1px solid #d9e4e5;padding:14px 0 19px}.desc{font-size:15px}h4{margin:0;font-size:17px}h4 b{display:inline-block;font-size:14px;background:#174563;color:white;border-radius:5px;padding:0 7px;margin-right:10px}.goal{color:#29524e}.write{background:#f3f7f8;border-radius:8px;padding:12px;display:grid;gap:8px}.numbers,.meta{display:grid;grid-template-columns:1.45fr 1fr 1fr 1fr;gap:8px}.meta{grid-template-columns:1fr 1fr;margin-top:16px}.wide{grid-column:1/-1}label{min-width:0;font-size:14px;color:#385267;font-weight:600}input,textarea,select,button{font:inherit;color:#16354a;border:1px solid #aac0c6;padding:7px 9px;border-radius:6px;background:white}input,select,textarea{display:block;width:100%;min-width:0;margin-top:4px;font-size:16px;font-weight:400}textarea{resize:vertical;min-height:72px;line-height:1.5}button{font-size:14px;font-weight:650;cursor:pointer}button:hover{background:#e3f1ef}button:first-child{background:#006f63;border-color:#006f63;color:white}output{display:block;color:#5b6676;font-size:14px}.warn{color:#9a3c15}.ok{color:#006856}.status{background:#e0f0ed;border-radius:9px;padding:15px;margin-bottom:16px}.status b{display:block;font-size:18px}.status small{display:block;margin-top:5px}.actions{display:flex;flex-wrap:wrap;gap:7px;margin:14px 0}#info{font-size:14px;color:#765125}#by{font-size:13px;margin:8px 0}.print,[hidden]{display:none}
+@media(max-width:950px){main{display:block}nav{position:static;max-height:none;margin-bottom:18px}nav a{display:inline-block;padding:4px 8px}#by{display:none}}
+@media(max-width:660px){main{padding-top:12px}section,.sheet{padding:16px 13px}h2{font-size:20px}body{font-size:15px}.meta{grid-template-columns:1fr}.numbers{grid-template-columns:1.55fr 1fr 1fr 1fr;gap:5px}.numbers :is(select,input){padding:7px 3px}.write{padding:9px}table,tbody,tr,td{display:block;width:100%}thead{display:none}tr{border:1px solid #d7e2e4;border-radius:7px;margin:12px 0;overflow:hidden}td,td:first-child{display:grid;grid-template-columns:29% 1fr;width:100%;border:0;border-bottom:1px solid #e4ecee;padding:7px;gap:6px}td:first-child{background:#edf6f4}td:before{content:attr(data-tag);font-weight:550;color:#376761}}
+@page{size:A4;margin:16mm}
+@media print{body{background:white;font-size:10pt;color:black}main,header>div{display:block;width:100%;padding:0}header{background:none;color:#193248;border-top:none}header small,header p{color:#284353}nav,.actions,#info,.tip{display:none}section,.sheet{border:none;padding:0;border-radius:0;margin-top:22px}h1{font-size:20pt}h2{font-size:16pt}h3,h4,h2{break-after:avoid}article,tr,.write,label{break-inside:avoid}article{padding:8px 0}.write{border:1px solid #c4d0d2;padding:7px;gap:3px}section[id=s8],section[id=s9]{break-before:page}.desc,td,th,label,output{font-size:10pt}td,th{padding:5px}.print{display:block;white-space:pre-wrap;overflow-wrap:anywhere;min-height:24px;border-bottom:1px dotted #aaa}textarea,input,select{display:none}h4 b{color:#144c66}p{margin:4px 0}}
+</style>
+<header><div><small>教学质量 · 验收手册　01</small><h1>互动课件验收标准与记录表</h1><p>七个维度独立记录　·　九步验收　·　附《数学群岛》分层对照</p></div></header>
+<main><nav><div class="status" aria-live="polite"><b id="state"></b><small id="count"></small><div id="by"></div></div><a href="#start">填写送验单</a><a href="#s1">01　从接收到签收</a><a href="#s2">02　覆盖量怎样算</a><a href="#s3">03　七个维度的验收卡</a><a href="#s4">04　设备与成品交付</a><a href="#s5">05　缺陷分级与发布判定</a><a href="#s6">06　修复后怎样重测</a><a href="#s7">07　可复制的记录模板</a><a href="#s8">附录一　《数学群岛》固定回归用例</a><a href="#s9">附录二　48 个专题的分层对照</a><a href="#end">结论与签收</a></nav>
+<div><div class="sheet" id="start"><h2>本次送验</h2>
+<p class="tip">先填版本与范围，再到第 03、04 节逐项记录。每次验收只对应一个版本。当前页不联网，不会自动测试课件。刷新前请导出记录，下次可导入继续填写。</p>
+<div class="meta">
+<label>项目与版本<input id="project"></label><label>验收日期与负责人<input id="owner"></label>
+<label class="wide">文件名、入口及校验值<input id="version"></label>
+<label>学习目标与教材范围<textarea id="goal"></textarea></label>
+<label>交付对象、目标设备与排除项<textarea id="scope"></textarea></label></div>
+<div class="actions"><button id="save">导出记录</button><button id="load">导入记录</button><input hidden type="file" id="file" accept=".json"><button id="paper">打印 / 存为 PDF</button><button id="find">定位首个待处理项</button></div>
+<div id="info" role="status">刷新前请导出 JSON 记录。请勿填入真实学生个人信息。</div></div>
+<p>第一版 · 适用于题库、闯关、交互演示和离线课件。附《数学群岛》修订版的验收用例与分层表。</p>
+<p><strong>发布前先回答三个问题。</strong> 学生看到的内容对不对？这项任务能否让学生练到目标知识？学生能否在承诺支持的环境里独立完成、得到准确反馈并继续学习？每个问题都要有当前版本的证据。</p>
+<p>这是一套项目验收建议。接单时先确定教材、学生、交付形态和支持范围。下文的数量及设备组合是本项目默认值，可按实际范围调整并注明理由。附录列的是验收目标，不代表某一版已经通过。</p>
+<section id="s1"><h2>01　从接收到签收</h2>
+<table><thead><tr><th>顺序</th><th>负责人</th><th>做什么</th><th>完成标志</th></tr></thead><tbody>
+<tr><td data-tag="顺序">1　锁定版本</td><td data-tag="负责人">交付负责人</td><td data-tag="做什么">记录文件名、入口、版本、字节数、校验值、变更范围和上版回退位置。线上、单文件、解压版分别编号。</td><td data-tag="完成标志">能复现送验对象。使用副本和临时档案，保护真实进度。</td></tr>
+<tr><td data-tag="顺序">2　确定目标</td><td data-tag="负责人">教研负责人</td><td data-tag="做什么">每专题写下学生要做的动作、先备知识、难度边界、允许的答案及不合格反例。标明必测设备与教学效果承诺。</td><td data-tag="完成标志">每项需求都能找到用例、判据和复核人。教材未指定时只验约定的学段目标。</td></tr>
+<tr><td data-tag="顺序">3　建立清单</td><td data-tag="负责人">测试负责人</td><td data-tag="做什么">从交付物枚举年级、专题、组、题号、入口、状态、资源和设备，和需求清单双向核对。</td><td data-tag="完成标志">数量对齐、无遗漏与重复编号。先记录分母，发现缺失不得缩小分母。</td></tr>
+<tr><td data-tag="顺序">4　首次试用</td><td data-tag="负责人">未参与实现的试用者优先</td><td data-tag="做什么">先不看答案和实现，冷启动后完成看题、犯错、求助、订正、过关、回看、离开、重开。</td><td data-tag="完成标志">记录首次犹豫、误解、卡点及反馈原文。记录学生作答前已经能看到的条件。</td></tr>
+<tr><td data-tag="顺序">5　分项验收</td><td data-tag="负责人">教研与测试</td><td data-tag="做什么">依次执行下方七个维度。可计算的内容全量跑，需判断的内容按规定审读、观察和复核。</td><td data-tag="完成标志">每维都有总数、已测数、通过数、失败项、未测项和证据。</td></tr>
+<tr><td data-tag="顺序">6　反向验证</td><td data-tag="负责人">测试与教研</td><td data-tag="做什么">对每条关键规则放入一个正确对照和一个故意违反规则的反例。在隔离副本中验证检查能抓住错误。</td><td data-tag="完成标志">错例被准确拦下、正例通过。检查器未抓到错例时，该项结论作废。</td></tr>
+<tr><td data-tag="顺序">7　修复与复测</td><td data-tag="负责人">开发、原发现人</td><td data-tag="做什么">先保存失败案例，定位共用逻辑，改动后复现原步骤，再测同类、相邻和不应受影响的题。</td><td data-tag="完成标志">缺陷逐条复测，留下前后证据及版本。修复后未复测仍算未关闭。</td></tr>
+<tr><td data-tag="顺序">8　验收成品</td><td data-tag="负责人">交付负责人</td><td data-tag="做什么">重新打包，用最终入口在干净环境运行。核对学生版、教师版、题库、说明、打印件及资源。</td><td data-tag="完成标志">分发文件与通过测试的版本一致，各交付形态的冷启动和主流程均通过。</td></tr>
+<tr><td data-tag="顺序">9　作出结论</td><td data-tag="负责人">教研、测试、发布负责人</td><td data-tag="做什么">对照放行条件逐项签收，写明适用范围、剩余风险、未验证主张和回退方式。</td><td data-tag="完成标志">形成可分发、限范围试用或暂缓的书面结论。发布授权另行记录。</td></tr>
+</tbody></table>
+<p>允许一人兼任多个角色，但需写明复核方式。答案复算应独立于题库的判分函数。只要求检查时不改原件，只要求标准时不启动发布。</p>
+</section>
+<section id="s2"><h2>02　覆盖量怎样算</h2>
+<p class="point">每条检查单独确定统计单位，如题、题组、图示、状态路径、设备组合或文件。按唯一编号去重。复测同一题十次，题目覆盖量仍计一题。</p>
+<p class="point">适用总数记作 N，已完成并有明确结论的数量记作 E，通过数记作 P。覆盖率为 E ÷ N，通过率为 P ÷ E。失败数为 E − P，未测数为 N − E。E 为零时通过率写“未测”。部分执行、被阻塞、没有证据的记录不计入 E。</p>
+<p class="point">不适用须写原因并经复核。没有设备、没有教材、没有时间、脚本没跑完，均属于未测或限制。分母调整需保留原值、理由和复核人。</p>
+<p class="point">示例：48 个专题只测了 13 个，且 13 个都通过。专题覆盖率为 27.1%，已测通过率为 100%，仍有 35 个专题待测。答案复算即使完成 1,440 道，也不能补齐这 35 个专题。</p>
+<p class="point">全量项目的默认通过线为覆盖率和通过率均达 100%。抽样项目分别写总体、计划样本和实际完成数。样本覆盖齐全只支持样本范围的结论。不同计量单位不合并计算“综合合格率”。</p>
+<p class="point">对固定题库，全量核对每题答案、题干条件、图示、单位、分组、标准答案实提和可判定的边界。人工逐题审读所有新增、修改、异常、首现题型及不同表述。首版未人工审过的内容按新增处理。</p>
+<p class="point">对已有人工基线，未改且依赖未变的内容可引用原证据。每组另取首、中、末题，加上极值、最长题、特殊图和历史故障。任一样本失败，扩至整组和所有共用同一规则或组件的对象。要求人工逐题审查时不得抽样。</p>
+<p class="point">对随机生成题，有限组合能穷举就穷举。组合过大时列参数域、边界与非法组合，固定随机种子记录样本及生成器版本。每种运算分支至少有正常、边界及异常对照，不把抽样称为全量。</p>
+<p class="point">学习效果单独记录观察人数、任务数、独立完成数、借助提示数、迁移成功数和解释正确数。目标和阈值在试用前确定。没有观察数据时只报告教学设计审查结果。</p>
+</section>
+<section id="s3"><h2>03　七个维度的验收卡</h2>
+<p>每行都是可单独判定的检查项。记录对象清单和证据编号。重复测试不同入口时，保存相同的初始状态，以便比较。</p>
+<h3>A　知识准确性</h3>
+<article data-id="A1"><div class="desc"><h4><b>A1</b>全部题干、条件和选项</h4><p>遮住答案独立解题。检查缺条件、歧义、无解、多解、答案泄露、重复选项。</p><p class="goal"><strong>通过标准　</strong>题意明确，单选恰有一个正确选项，开放题写出可接受范围。留题号及独立解。</p></div><div class="write">
+   <div class="numbers"><label>范围<select aria-label="A1 范围"><option>必测</option><option>不适用</option></select></label>
+<label>总数<input type="number" min="0" step="1" aria-label="A1 总数"></label>
+<label>已测<input type="number" min="0" step="1" aria-label="A1 已测"></label>
+<label>通过<input type="number" min="0" step="1" aria-label="A1 通过"></label>
+</div><output></output><textarea aria-label="A1 证据" placeholder="单位、范围、证据路径和问题编号，或不适用的依据"></textarea><div class="print"></div></div></article>
+<article data-id="A2"><div class="desc"><h4><b>A2</b>全部答案与计算步骤</h4><p>从最终题面重新取数，分数用精确值，单位先统一。用逆运算、代回或另一算法验算。逐步检查等号、近似号、精度和取整。</p><p class="goal"><strong>通过标准　</strong>每题结果和每个中间结论成立。未被程序解析的步骤另列人工核对，保留差异表。</p></div><div class="write">
+   <div class="numbers"><label>范围<select aria-label="A2 范围"><option>必测</option><option>不适用</option></select></label>
+<label>总数<input type="number" min="0" step="1" aria-label="A2 总数"></label>
+<label>已测<input type="number" min="0" step="1" aria-label="A2 已测"></label>
+<label>通过<input type="number" min="0" step="1" aria-label="A2 通过"></label>
+</div><output></output><textarea aria-label="A2 证据" placeholder="单位、范围、证据路径和问题编号，或不适用的依据"></textarea><div class="print"></div></div></article>
+<article data-id="A3"><div class="desc"><h4><b>A3</b>全部图、表、音画数据</h4><p>从实际显示的图形、标注或可读描述重新求解，核对方向、角度、比例、等分、柱高和动态变化。</p><p class="goal"><strong>通过标准　</strong>图文条件相容。按比例读图的题满足约定误差，示意图不会让学生依赖失真的量。留测量记录。</p></div><div class="write">
+   <div class="numbers"><label>范围<select aria-label="A3 范围"><option>必测</option><option>不适用</option></select></label>
+<label>总数<input type="number" min="0" step="1" aria-label="A3 总数"></label>
+<label>已测<input type="number" min="0" step="1" aria-label="A3 已测"></label>
+<label>通过<input type="number" min="0" step="1" aria-label="A3 通过"></label>
+</div><output></output><textarea aria-label="A3 证据" placeholder="单位、范围、证据路径和问题编号，或不适用的依据"></textarea><div class="print"></div></div></article>
+<article data-id="A4"><div class="desc"><h4><b>A4</b>每题各级提示、错答反馈及解析</h4><p>对典型错法、其他错法、反复错答分别读取反馈。检查解释中的主体、因果、单位和推导。</p><p class="goal"><strong>通过标准　</strong>正确步骤可复现，反馈指向可执行的检查动作，无错误断言或过早泄题。保存输入与反馈配对。</p></div><div class="write">
+   <div class="numbers"><label>范围<select aria-label="A4 范围"><option>必测</option><option>不适用</option></select></label>
+<label>总数<input type="number" min="0" step="1" aria-label="A4 总数"></label>
+<label>已测<input type="number" min="0" step="1" aria-label="A4 已测"></label>
+<label>通过<input type="number" min="0" step="1" aria-label="A4 通过"></label>
+</div><output></output><textarea aria-label="A4 证据" placeholder="单位、范围、证据路径和问题编号，或不适用的依据"></textarea><div class="print"></div></div></article>
+<h3>B　教学适配性</h3>
+<article data-id="B1"><div class="desc"><h4><b>B1</b>每个年级和专题</h4><p>记录教材版本、册次、单元或自定教学目标。核对先备知识、术语、算法和阅读负担。</p><p class="goal"><strong>通过标准　</strong>每专题有依据和适用阶段，未学内容标注为拓展。未核教材时不作同步教材承诺。</p></div><div class="write">
+   <div class="numbers"><label>范围<select aria-label="B1 范围"><option>必测</option><option>不适用</option></select></label>
+<label>总数<input type="number" min="0" step="1" aria-label="B1 总数"></label>
+<label>已测<input type="number" min="0" step="1" aria-label="B1 已测"></label>
+<label>通过<input type="number" min="0" step="1" aria-label="B1 通过"></label>
+</div><output></output><textarea aria-label="B1 证据" placeholder="单位、范围、证据路径和问题编号，或不适用的依据"></textarea><div class="print"></div></div></article>
+<article data-id="B2"><div class="desc"><h4><b>B2</b>每道题与所属专题</h4><p>先独立判断完成题目实际要用的知识，再对照栏目名称和任务目标。</p><p class="goal"><strong>通过标准　</strong>题目能练到目标，跨专题题标明主目标。只检查结果的题不得据此证明掌握了书写过程。</p></div><div class="write">
+   <div class="numbers"><label>范围<select aria-label="B2 范围"><option>必测</option><option>不适用</option></select></label>
+<label>总数<input type="number" min="0" step="1" aria-label="B2 总数"></label>
+<label>已测<input type="number" min="0" step="1" aria-label="B2 已测"></label>
+<label>通过<input type="number" min="0" step="1" aria-label="B2 通过"></label>
+</div><output></output><textarea aria-label="B2 证据" placeholder="单位、范围、证据路径和问题编号，或不适用的依据"></textarea><div class="print"></div></div></article>
+<article data-id="B3"><div class="desc"><h4><b>B3</b>每个学习阶段与可见按钮</h4><p>从学生要做的任务倒推必要内容、操作顺序、页面位置和表现。检查是否能直接作答、观察、复位或回看。</p><p class="goal"><strong>通过标准　</strong>学生知道要求和行动。功能有明确用途，重复入口有必要且结果一致。记录每屏任务与控件。</p></div><div class="write">
+   <div class="numbers"><label>范围<select aria-label="B3 范围"><option>必测</option><option>不适用</option></select></label>
+<label>总数<input type="number" min="0" step="1" aria-label="B3 总数"></label>
+<label>已测<input type="number" min="0" step="1" aria-label="B3 已测"></label>
+<label>通过<input type="number" min="0" step="1" aria-label="B3 通过"></label>
+</div><output></output><textarea aria-label="B3 证据" placeholder="单位、范围、证据路径和问题编号，或不适用的依据"></textarea><div class="print"></div></div></article>
+<h3>C　难度与题组结构</h3>
+<article data-id="C1"><div class="desc"><h4><b>C1</b>全部组及每道题</h4><p>先定允许范围、必须发生的运算、禁入条件和例外。逐题计算因数、进退位、约分因子、步数或图形特征。</p><p class="goal"><strong>通过标准　</strong>每题符合该组规则。分组错位即使算对也记失败。留题号、预期范围、实测特征。</p></div><div class="write">
+   <div class="numbers"><label>范围<select aria-label="C1 范围"><option>必测</option><option>不适用</option></select></label>
+<label>总数<input type="number" min="0" step="1" aria-label="C1 总数"></label>
+<label>已测<input type="number" min="0" step="1" aria-label="C1 已测"></label>
+<label>通过<input type="number" min="0" step="1" aria-label="C1 通过"></label>
+</div><output></output><textarea aria-label="C1 证据" placeholder="单位、范围、证据路径和问题编号，或不适用的依据"></textarea><div class="print"></div></div></article>
+<article data-id="C2"><div class="desc"><h4><b>C2</b>每专题相邻难度组</h4><p>并排比较全部题的分布、最易与最难题。检查挑战是否确实需要目标动作。</p><p class="goal"><strong>通过标准　</strong>每次升级至少有一项可说明的要求变化。有意重叠说明过渡目的。只增大数值时如实记录。</p></div><div class="write">
+   <div class="numbers"><label>范围<select aria-label="C2 范围"><option>必测</option><option>不适用</option></select></label>
+<label>总数<input type="number" min="0" step="1" aria-label="C2 总数"></label>
+<label>已测<input type="number" min="0" step="1" aria-label="C2 已测"></label>
+<label>通过<input type="number" min="0" step="1" aria-label="C2 通过"></label>
+</div><output></output><textarea aria-label="C2 证据" placeholder="单位、范围、证据路径和问题编号，或不适用的依据"></textarea><div class="print"></div></div></article>
+<article data-id="C3"><div class="desc"><h4><b>C3</b>每组按真实顺序检查</h4><p>检查重复题、镜像题、固定答案、选项位置、首末数复制、相邻题推算和恒定差值。</p><p class="goal"><strong>通过标准　</strong>非目标捷径不能稳定替代所学方法。有规律的刻意练习注明目的。留命中数及总题数。</p></div><div class="write">
+   <div class="numbers"><label>范围<select aria-label="C3 范围"><option>必测</option><option>不适用</option></select></label>
+<label>总数<input type="number" min="0" step="1" aria-label="C3 总数"></label>
+<label>已测<input type="number" min="0" step="1" aria-label="C3 已测"></label>
+<label>通过<input type="number" min="0" step="1" aria-label="C3 通过"></label>
+</div><output></output><textarea aria-label="C3 证据" placeholder="单位、范围、证据路径和问题编号，或不适用的依据"></textarea><div class="print"></div></div></article>
+<h3>D　学科表达规范</h3>
+<article data-id="D1"><div class="desc"><h4><b>D1</b>每种符号在所有出现位置</h4><p>对照题面、输入预览、键盘、提示、答案、错题本、教师页和打印件。核对分数、比号、时刻、角度及乘除号。</p><p class="goal"><strong>通过标准　</strong>分数用横线且上下对应，比用“∶”，时刻用冒号。键盘兼容输入不改变显示规范。留跨页面截图。</p></div><div class="write">
+   <div class="numbers"><label>范围<select aria-label="D1 范围"><option>必测</option><option>不适用</option></select></label>
+<label>总数<input type="number" min="0" step="1" aria-label="D1 总数"></label>
+<label>已测<input type="number" min="0" step="1" aria-label="D1 已测"></label>
+<label>通过<input type="number" min="0" step="1" aria-label="D1 通过"></label>
+</div><output></output><textarea aria-label="D1 证据" placeholder="单位、范围、证据路径和问题编号，或不适用的依据"></textarea><div class="print"></div></div></article>
+<article data-id="D2"><div class="desc"><h4><b>D2</b>全部有量纲或精度要求的题</h4><p>在打开输入区之前读题，明确已知量、目标单位、百分号、平方及立方单位、近似要求。再比对提交和解析。</p><p class="goal"><strong>通过标准　</strong>条件在作答前可见，答案单位无遗漏或重复，换算方向正确。留输入前后对照。</p></div><div class="write">
+   <div class="numbers"><label>范围<select aria-label="D2 范围"><option>必测</option><option>不适用</option></select></label>
+<label>总数<input type="number" min="0" step="1" aria-label="D2 总数"></label>
+<label>已测<input type="number" min="0" step="1" aria-label="D2 已测"></label>
+<label>通过<input type="number" min="0" step="1" aria-label="D2 通过"></label>
+</div><output></output><textarea aria-label="D2 证据" placeholder="单位、范围、证据路径和问题编号，或不适用的依据"></textarea><div class="print"></div></div></article>
+<article data-id="D3"><div class="desc"><h4><b>D3</b>所有表达与等值规则</h4><p>分别提交等值分数、未化简答案、整数、小数末尾零、前导零和等值比。</p><p class="goal"><strong>通过标准　</strong>接受范围由题意决定。数值相同但不符合最简要求时说明原因，合法异写不会误判。留输入判定表。</p></div><div class="write">
+   <div class="numbers"><label>范围<select aria-label="D3 范围"><option>必测</option><option>不适用</option></select></label>
+<label>总数<input type="number" min="0" step="1" aria-label="D3 总数"></label>
+<label>已测<input type="number" min="0" step="1" aria-label="D3 已测"></label>
+<label>通过<input type="number" min="0" step="1" aria-label="D3 通过"></label>
+</div><output></output><textarea aria-label="D3 证据" placeholder="单位、范围、证据路径和问题编号，或不适用的依据"></textarea><div class="print"></div></div></article>
+<h3>E　交互、判分与进度</h3>
+<article data-id="E1"><div class="desc"><h4><b>E1</b>每题正确与错误路径</h4><p>实际提交标准答案和错误答案，依次测试空答、错答、求助、订正、再次独立作答。选择题逐个测试干扰项。</p><p class="goal"><strong>通过标准　</strong>正误判定、提示、得分、错题和解锁一致。无效输入不记为知识错误，订正与首次独立答对分开。</p></div><div class="write">
+   <div class="numbers"><label>范围<select aria-label="E1 范围"><option>必测</option><option>不适用</option></select></label>
+<label>总数<input type="number" min="0" step="1" aria-label="E1 总数"></label>
+<label>已测<input type="number" min="0" step="1" aria-label="E1 已测"></label>
+<label>通过<input type="number" min="0" step="1" aria-label="E1 通过"></label>
+</div><output></output><textarea aria-label="E1 证据" placeholder="单位、范围、证据路径和问题编号，或不适用的依据"></textarea><div class="print"></div></div></article>
+<article data-id="E2"><div class="desc"><h4><b>E2</b>每种输入类型及共用入口</h4><p>固定初始值，分别用点格、软键、实体键盘和触摸操作。比较可见值、焦点、退格、提交状态、记分及下一屏。</p><p class="goal"><strong>通过标准　</strong>同一意图的不同路径结果一致。空值、分母为零、重复符号、超长输入、删除重填可恢复。保留对照日志。</p></div><div class="write">
+   <div class="numbers"><label>范围<select aria-label="E2 范围"><option>必测</option><option>不适用</option></select></label>
+<label>总数<input type="number" min="0" step="1" aria-label="E2 总数"></label>
+<label>已测<input type="number" min="0" step="1" aria-label="E2 已测"></label>
+<label>通过<input type="number" min="0" step="1" aria-label="E2 通过"></label>
+</div><output></output><textarea aria-label="E2 证据" placeholder="单位、范围、证据路径和问题编号，或不适用的依据"></textarea><div class="print"></div></div></article>
+<article data-id="E3"><div class="desc"><h4><b>E3</b>每种关卡、首末题及计时分支</h4><p>在未答、答错、答对、末题和追练时检查按钮。连点、手动继续与自动跳转同时触发，退出后等旧计时到期。</p><p class="goal"><strong>通过标准　</strong>遵守约定的推进方式，每次只前进一次，末题能结算，旧计时器不串题。留前后题号和得分。</p></div><div class="write">
+   <div class="numbers"><label>范围<select aria-label="E3 范围"><option>必测</option><option>不适用</option></select></label>
+<label>总数<input type="number" min="0" step="1" aria-label="E3 总数"></label>
+<label>已测<input type="number" min="0" step="1" aria-label="E3 已测"></label>
+<label>通过<input type="number" min="0" step="1" aria-label="E3 通过"></label>
+</div><output></output><textarea aria-label="E3 证据" placeholder="单位、范围、证据路径和问题编号，或不适用的依据"></textarea><div class="print"></div></div></article>
+<article data-id="E4"><div class="desc"><h4><b>E4</b>所有保存、恢复及迁移方式</h4><p>用新档、半途档、错题档、旧版档、损坏档测试刷新、关闭重开、多标签、导入导出、存储不可用。</p><p class="goal"><strong>通过标准　</strong>进度不丢、不串、不重复计分。失败保留原数据并提示。换题后旧记录的对应方式有说明。</p></div><div class="write">
+   <div class="numbers"><label>范围<select aria-label="E4 范围"><option>必测</option><option>不适用</option></select></label>
+<label>总数<input type="number" min="0" step="1" aria-label="E4 总数"></label>
+<label>已测<input type="number" min="0" step="1" aria-label="E4 已测"></label>
+<label>通过<input type="number" min="0" step="1" aria-label="E4 通过"></label>
+</div><output></output><textarea aria-label="E4 证据" placeholder="单位、范围、证据路径和问题编号，或不适用的依据"></textarea><div class="print"></div></div></article>
+<article data-id="E5"><div class="desc"><h4><b>E5</b>全部主流程、分支和通用功能</h4><p>从起点走完一轮，覆盖返回、换关、错题复习、帮助、草稿、清空、全屏及中断。逐个点击可见控件。</p><p class="goal"><strong>通过标准　</strong>无死路和无响应，回到预期位置。动作只影响当前对象。记录主流程录像、分支清单及异常日志。</p></div><div class="write">
+   <div class="numbers"><label>范围<select aria-label="E5 范围"><option>必测</option><option>不适用</option></select></label>
+<label>总数<input type="number" min="0" step="1" aria-label="E5 总数"></label>
+<label>已测<input type="number" min="0" step="1" aria-label="E5 已测"></label>
+<label>通过<input type="number" min="0" step="1" aria-label="E5 通过"></label>
+</div><output></output><textarea aria-label="E5 证据" placeholder="单位、范围、证据路径和问题编号，或不适用的依据"></textarea><div class="print"></div></div></article>
+<h3>F　视觉、设备与动态表现</h3>
+<article data-id="F1"><div class="desc"><h4><b>F1</b>每种页面、关键状态与目标窗口</h4><p>打开最长题、最密图、长反馈和弹窗。试键盘弹出、旋转、缩放、滚动、全屏退出。</p><p class="goal"><strong>通过标准　</strong>条件、图例和按钮不裁切、不遮挡，无非预期横向滚动。需要纵向滚动时关键操作可达。留尺寸和截图。</p></div><div class="write">
+   <div class="numbers"><label>范围<select aria-label="F1 范围"><option>必测</option><option>不适用</option></select></label>
+<label>总数<input type="number" min="0" step="1" aria-label="F1 总数"></label>
+<label>已测<input type="number" min="0" step="1" aria-label="F1 已测"></label>
+<label>通过<input type="number" min="0" step="1" aria-label="F1 通过"></label>
+</div><output></output><textarea aria-label="F1 证据" placeholder="单位、范围、证据路径和问题编号，或不适用的依据"></textarea><div class="print"></div></div></article>
+<article data-id="F2"><div class="desc"><h4><b>F2</b>每种必要操作及辅助信息</h4><p>鼠标、触摸和键盘分别完成关键路径，检查焦点次序、标记、颜色之外的反馈、读图文字替代。</p><p class="goal"><strong>通过标准　</strong>无只能悬停才能用的关键功能。文字替代提供等价条件，不直接泄题。区分辅助树检查与实际读屏。</p></div><div class="write">
+   <div class="numbers"><label>范围<select aria-label="F2 范围"><option>必测</option><option>不适用</option></select></label>
+<label>总数<input type="number" min="0" step="1" aria-label="F2 总数"></label>
+<label>已测<input type="number" min="0" step="1" aria-label="F2 已测"></label>
+<label>通过<input type="number" min="0" step="1" aria-label="F2 通过"></label>
+</div><output></output><textarea aria-label="F2 证据" placeholder="单位、范围、证据路径和问题编号，或不适用的依据"></textarea><div class="print"></div></div></article>
+<article data-id="F3"><div class="desc"><h4><b>F3</b>每个动态场景和切换方向</h4><p>桌面和手机原速走完全景、推近、操作、返回。看中间帧，快切、反向、中断、重入，核对同一物件的位置与数量。</p><p class="goal"><strong>通过标准　</strong>无非预期消失、跳位、穿模和裁切，结束状态与结论一致。保存原速录像或带时序的连续截图和观察记录。</p></div><div class="write">
+   <div class="numbers"><label>范围<select aria-label="F3 范围"><option>必测</option><option>不适用</option></select></label>
+<label>总数<input type="number" min="0" step="1" aria-label="F3 总数"></label>
+<label>已测<input type="number" min="0" step="1" aria-label="F3 已测"></label>
+<label>通过<input type="number" min="0" step="1" aria-label="F3 通过"></label>
+</div><output></output><textarea aria-label="F3 证据" placeholder="单位、范围、证据路径和问题编号，或不适用的依据"></textarea><div class="print"></div></div></article>
+<article data-id="F4"><div class="desc"><h4><b>F4</b>有声音的每个片段和同步点</h4><p>在成品中试听，切节、暂停、静音、恢复、重听和后台返回。比对读音、单位、字幕、口型、动作。</p><p class="goal"><strong>通过标准　</strong>无错读、叠音、截断或残留播放，节奏留出思考时间。教学旁白围绕学科内容。留试听记录。</p></div><div class="write">
+   <div class="numbers"><label>范围<select aria-label="F4 范围"><option>必测</option><option>不适用</option></select></label>
+<label>总数<input type="number" min="0" step="1" aria-label="F4 总数"></label>
+<label>已测<input type="number" min="0" step="1" aria-label="F4 已测"></label>
+<label>通过<input type="number" min="0" step="1" aria-label="F4 通过"></label>
+</div><output></output><textarea aria-label="F4 证据" placeholder="单位、范围、证据路径和问题编号，或不适用的依据"></textarea><div class="print"></div></div></article>
+<h3>G　教学有效性</h3>
+<article data-id="G1"><div class="desc"><h4><b>G1</b>每个教学目标</h4><p>明确学生要表现的能力及教师可观察的行为。试背答案、看颜色、只抄数字等做法，再换数据。</p><p class="goal"><strong>通过标准　</strong>任务能区分目标能力与猜答。仅有正确率或完成星数时，结论限于答题和完成情况。</p></div><div class="write">
+   <div class="numbers"><label>范围<select aria-label="G1 范围"><option>必测</option><option>不适用</option></select></label>
+<label>总数<input type="number" min="0" step="1" aria-label="G1 总数"></label>
+<label>已测<input type="number" min="0" step="1" aria-label="G1 已测"></label>
+<label>通过<input type="number" min="0" step="1" aria-label="G1 通过"></label>
+</div><output></output><textarea aria-label="G1 证据" placeholder="单位、范围、证据路径和问题编号，或不适用的依据"></textarea><div class="print"></div></div></article>
+<article data-id="G2"><div class="desc"><h4><b>G2</b>每种关键错因与提示层级</h4><p>模拟典型错误，读提示后重新尝试。把数据、方向或条件换掉，观察能否说明关键一步。</p><p class="goal"><strong>通过标准　</strong>反馈有助于找错，提示使用有记录。迁移任务与原题目标相同，答案不能直接照搬。留新题和评分依据。</p></div><div class="write">
+   <div class="numbers"><label>范围<select aria-label="G2 范围"><option>必测</option><option>不适用</option></select></label>
+<label>总数<input type="number" min="0" step="1" aria-label="G2 总数"></label>
+<label>已测<input type="number" min="0" step="1" aria-label="G2 已测"></label>
+<label>通过<input type="number" min="0" step="1" aria-label="G2 通过"></label>
+</div><output></output><textarea aria-label="G2 证据" placeholder="单位、范围、证据路径和问题编号，或不适用的依据"></textarea><div class="print"></div></div></article>
+<article data-id="G3"><div class="desc"><h4><b>G3</b>承诺验证学习效果的范围</h4><p>预先约定对象、人数、目标、评分规则和达标线。用未见过的同目标题，记录首次、求助、解释、迁移和中断情况。</p><p class="goal"><strong>通过标准　</strong>按预定分母分别报告各指标。数据不足时标“未验证”。无学生试用不得声称学习效果已被证实。</p></div><div class="write">
+   <div class="numbers"><label>范围<select aria-label="G3 范围"><option>必测</option><option>不适用</option></select></label>
+<label>总数<input type="number" min="0" step="1" aria-label="G3 总数"></label>
+<label>已测<input type="number" min="0" step="1" aria-label="G3 已测"></label>
+<label>通过<input type="number" min="0" step="1" aria-label="G3 通过"></label>
+</div><output></output><textarea aria-label="G3 证据" placeholder="单位、范围、证据路径和问题编号，或不适用的依据"></textarea><div class="print"></div></div></article>
+</section>
+<section id="s4"><h2>04　设备与成品交付</h2>
+<p>建议先建立下表，再按发布承诺补足实际设备、系统和浏览器版本。同一浏览器改变窗口大小只算尺寸测试。真实手机、平板、教室一体机和线上部署分别留证。</p>
+<table><thead><tr><th>环境</th><th>默认组合</th><th>实测内容</th></tr></thead><tbody>
+<tr><td data-tag="环境">桌面</td><td data-tag="默认组合">1366×768、1920×1080</td><td data-tag="实测内容">鼠标与键盘、全屏、长解法、连续作答、全景与返回</td></tr>
+<tr><td data-tag="环境">平板</td><td data-tag="默认组合">768×1024、1024×768</td><td data-tag="实测内容">横竖屏切换、触摸书写、草稿笔迹和点击区域</td></tr>
+<tr><td data-tag="环境">手机</td><td data-tag="默认组合">390×844、844×390、320×568</td><td data-tag="实测内容">首屏、弹窗、滚动、输入键盘、分数与长单位、底部操作</td></tr>
+<tr><td data-tag="环境">历史故障</td><td data-tag="默认组合">988×434、568×320</td><td data-tag="实测内容">横屏分数、换算单位换行、答对后右下角按钮和转屏</td></tr>
+<tr><td data-tag="环境">实体与部署</td><td data-tag="默认组合">按承诺列出设备、操作系统、浏览器及发布路径</td><td data-tag="实测内容">实机冷启动、离线重开、触控、投屏、音画和资源加载。未测环境逐条列出。</td></tr>
+</tbody></table>
+<h3>H　交付与复测记录</h3>
+<article data-id="H1"><div class="desc"><h4><b>H1</b>版本、清单、首次流程与反例</h4><p>对照第 1–6 步检查版本指纹、目标、清单、初次操作记录和反例结果。</p><p class="goal"><strong>通过标准　</strong>版本明确，所有需求有对应检查项及分母。错例失败、对照通过。</p></div><div class="write">
+   <div class="numbers"><label>范围<select aria-label="H1 范围"><option>必测</option><option>不适用</option></select></label>
+<label>总数<input type="number" min="0" step="1" aria-label="H1 总数"></label>
+<label>已测<input type="number" min="0" step="1" aria-label="H1 已测"></label>
+<label>通过<input type="number" min="0" step="1" aria-label="H1 通过"></label>
+</div><output></output><textarea aria-label="H1 证据" placeholder="单位、范围、证据路径和问题编号，或不适用的依据"></textarea><div class="print"></div></div></article>
+<article data-id="H2"><div class="desc"><h4><b>H2</b>全部已知问题及影响范围</h4><p>一条问题一条复现路径。先在旧版复现，再在候选版执行相同步骤及相邻、反向和共享场景。</p><p class="goal"><strong>通过标准　</strong>阻断和重要问题全部复测关闭，遗留项有范围及处置。保留前后证据与复核人。</p></div><div class="write">
+   <div class="numbers"><label>范围<select aria-label="H2 范围"><option>必测</option><option>不适用</option></select></label>
+<label>总数<input type="number" min="0" step="1" aria-label="H2 总数"></label>
+<label>已测<input type="number" min="0" step="1" aria-label="H2 已测"></label>
+<label>通过<input type="number" min="0" step="1" aria-label="H2 通过"></label>
+</div><output></output><textarea aria-label="H2 证据" placeholder="单位、范围、证据路径和问题编号，或不适用的依据"></textarea><div class="print"></div></div></article>
+<article data-id="H3"><div class="desc"><h4><b>H3</b>所有承诺交付的文件及入口</h4><p>校验文件和 ZIP，移到含中文与空格的新目录解压，在新档案断网打开离线入口，过一关并重开。线上另测实际地址与缓存更新。</p><p class="goal"><strong>通过标准　</strong>文件齐全、无意外外部依赖、资源或脚本错误。包内外对应文件校验一致，或预期差异有清单和功能复测。</p></div><div class="write">
+   <div class="numbers"><label>范围<select aria-label="H3 范围"><option>必测</option><option>不适用</option></select></label>
+<label>总数<input type="number" min="0" step="1" aria-label="H3 总数"></label>
+<label>已测<input type="number" min="0" step="1" aria-label="H3 已测"></label>
+<label>通过<input type="number" min="0" step="1" aria-label="H3 通过"></label>
+</div><output></output><textarea aria-label="H3 证据" placeholder="单位、范围、证据路径和问题编号，或不适用的依据"></textarea><div class="print"></div></div></article>
+<article data-id="H4"><div class="desc"><h4><b>H4</b>学生版、教师版、数据与发布边界</h4><p>比对题号、答案、说明、版本及打印分页。检查学生入口是否意外展示教师答案、个人档案和调试信息。演练回退。</p><p class="goal"><strong>通过标准　</strong>教师资料与题库同步，分发对象明确，无真实学生数据。保留发布清单、回退文件和风险说明。</p></div><div class="write">
+   <div class="numbers"><label>范围<select aria-label="H4 范围"><option>必测</option><option>不适用</option></select></label>
+<label>总数<input type="number" min="0" step="1" aria-label="H4 总数"></label>
+<label>已测<input type="number" min="0" step="1" aria-label="H4 已测"></label>
+<label>通过<input type="number" min="0" step="1" aria-label="H4 通过"></label>
+</div><output></output><textarea aria-label="H4 证据" placeholder="单位、范围、证据路径和问题编号，或不适用的依据"></textarea><div class="print"></div></div></article>
+</section>
+<section id="s5"><h2>05　缺陷分级与发布判定</h2>
+<p>按实际后果分级。同一症状影响扩大时升级。出现阻断项先停止分发，保留证据，其他安全且独立的检查可以继续。</p>
+<table><thead><tr><th>级别</th><th>判断依据</th><th>示例与处置</th></tr></thead><tbody>
+<tr><td data-tag="级别">P0 阻断</td><td data-tag="判断依据">教错知识、关键任务无法完成、正确答案误判、学生数据损坏或泄露、交付版本错误</td><td data-tag="示例与处置">立即暂停相应范围的发布。定位所有同类问题，复测关闭后重新评审。</td></tr>
+<tr><td data-tag="级别">P1 重要</td><td data-tag="判断依据">违背约定目标、学生可能被误导、同一操作结果不一致或主流程依赖绕行</td><td data-tag="示例与处置">挑战题不含必练动作、单位在作答时仍不明确、两种分母入口状态不同。正式分发前关闭。若已导致误判或卡死则升级。</td></tr>
+<tr><td data-tag="级别">P2 一般</td><td data-tag="判断依据">不影响知识含义、判分、可读性或任务完成的局部表现问题</td><td data-tag="示例与处置">记录位置、影响、负责人和期限。未修复时需要负责人明确接受剩余风险，不能把失败项改成通过。</td></tr>
+</tbody></table>
+<p><strong>先判风险，再判证据，最后判范围。</strong></p>
+<p class="point">1. 暂缓发布。任一适用的 P0 或 P1 未关闭、核心项失败、必测项目缺证据、最终包与受测版本不一致，均不签收原定范围。重大风险不能用高平均分抵消。</p>
+<p class="point">2. 限范围试用。原范围未满足时，列清可隔离且已通过的子集、禁用入口、允许人群与设备、观察重点和停止条件。对缩小后的范围独立复核并签收。无法隔离的缺陷不能靠口头提醒放行。</p>
+<p class="point">3. 可按约定范围分发。所有必测项均完成且合格，适用范围无未关闭的 P0 或 P1，最终交付一致，结论和回退方案已签收。仅有 P2 例外时单列“附已接受例外”，保留原失败结果和批准记录。未承诺课堂效果时可只签收技术与教研范围。</p>
+<p class="point">4. 上线后复核。获准上线后，用真实地址和普通用户环境重新验证首页、资源、答题、计分、保存和版本更新。发现阻断问题时停止分发，按已批准方案回退，核对旧档并重跑关键用例。</p>
+</section>
+<section id="s6"><h2>06　修复后怎样重测</h2>
+<table><thead><tr><th>改动</th><th>最小复测范围</th></tr></thead><tbody>
+<tr><td data-tag="改动">单题、答案、单位、图片或解法</td><td data-tag="最小复测范围">原失败用例、同组全部、相邻两组边界、同模板题、对应错题记录及教师资料。</td></tr>
+<tr><td data-tag="改动">分组、排序、生成器或题号</td><td data-tag="最小复测范围">全题库重新生成清单并比对题号、归属、数量、重复与次序。复核相关知识、难度、学习档案和旧题迁移。</td></tr>
+<tr><td data-tag="改动">共用输入、判分、提示或计时器</td><td data-tag="最小复测范围">所有调用该组件的题和入口。判分、计分或进度逻辑为全局共用时全题回归，补测连续过关、中断恢复和旧版存档。</td></tr>
+<tr><td data-tag="改动">界面、动画、字体或音频</td><td data-tag="最小复测范围">所有受影响页面、设备组合、长短内容、原速中间帧、快切、触摸与辅助信息。</td></tr>
+<tr><td data-tag="改动">重新打包或部署</td><td data-tag="最小复测范围">重新记录校验值和文件清单，重跑冷启动与主流程。只有对应内容、共用依赖和测试条件均未变化时才复用旧证据。</td></tr>
+</tbody></table>
+<p>每个缺陷保留一条永久回归用例。状态依次为待复现、已确认、待复测、已关闭。无法复现时记录条件和疑点，复测失败立即重新打开。测试脚本随需求改变时，应先解释旧断言为什么失效，再用正反两例证明新断言有效。</p>
+</section>
+<section id="s7"><h2>07　可复制的记录模板</h2>
+<p class="point">送验单。项目与版本 ______　文件或地址 ______　校验值 ______　日期 ______　适用年级与教材 ______　支持设备 ______　交付对象 ______　变更与排除项 ______</p>
+<p class="point">专题卡。专题与组别 ______　学生应能 ______　必须用到 ______　允许范围 ______　禁止情形 ______　正确对照 ______　反例 ______　证据 ______</p>
+<p class="point">用例单。用例编号 ______　需求编号 ______　环境与初始档案 ______　题号 ______　操作和输入 ______　预期画面、得分、存档 ______　实际结果 ______　证据路径 ______</p>
+<p class="point">缺陷单。问题编号 ______　级别 ______　影响范围 ______　最短复现 ______　正常对照 ______　根因 ______　负责人及期限 ______　修复版本 ______　复测证据及状态 ______</p>
+<p class="point">验收单。七维各项 N、E、P ______　全量与抽样 ______　失败及未测 ______　未关闭问题 ______　接受的例外 ______　结论与范围 ______　回退方式 ______　教研、测试、交付签收与日期 ______</p>
+</section>
+<section id="s8"><h2>附录一　《数学群岛》固定回归用例</h2>
+<p>以下用例绑定修订版的任务约定。每次换题先核对题号与题意，保留原错误作为独立反例。破坏性测试只用副本。</p>
+<table><thead><tr><th>用例</th><th>具体操作</th><th>应观察到的结果</th></tr></thead><tbody>
+<tr><td data-tag="用例">R01 专项位置</td><td data-tag="具体操作">在测试数据中将 5 − 3 放进 20 以内减法，再与第 122 题 15 − 3 对照。</td><td data-tag="应观察到的结果">两道算式都能算对，前者仍应触发该专项的分组告警。后者个位讲解中的 5 − 3 合理。</td></tr>
+<tr><td data-tag="用例">R02 年级与难度</td><td data-tag="具体操作">把 8 ＋ □ ＝ 9 放入十几的分解，把 10 与 11 放入一位数比较。查第 59、66 题作对照。</td><td data-tag="应观察到的结果">两个错例均被检出。14 ＋ □ ＝ 19 和 4 与 8 的比较分别符合对应组。</td></tr>
+<tr><td data-tag="用例">R03 真正的挑战</td><td data-tag="具体操作">检查第 681、684 题的涂色区域和全部分数乘除挑战题。把只涂一格的图及无需化简的乘积作为反例。</td><td data-tag="应观察到的结果">分散图至少两段不相连。乘除直接计算后的分子分母有大于 1 的公因数。</td></tr>
+<tr><td data-tag="用例">R04 等值与化简</td><td data-tag="具体操作">六格涂三格，分别填六分之三、二分之一、六分之二。再在“化成最简分数”中提交六分之三。</td><td data-tag="应观察到的结果">认识分数接受前两个值，拒绝第三个。要求最简时提示继续约分。分母为零与未填完都不能提交或记错。</td></tr>
+<tr><td data-tag="用例">R05 分母双入口</td><td data-tag="具体操作">第 1231、1240 题上格填 1，分别点下格和按分母键，再连点、退格、提交。另测先填分母和修改分子。</td><td data-tag="应观察到的结果">两路均等待下格，空下格退格返回上格并保留 1，整数可提交。第 1232 题仅填 1 不应判对，订正为十一分之十五后通过。</td></tr>
+<tr><td data-tag="用例">R06 符号与单位</td><td data-tag="具体操作">第 1261 题输入 4∶5，另试半角和全角冒号、8∶10。第 392 题打开输入区前读题。</td><td data-tag="应观察到的结果">比号显示统一，等值未化简比需继续化简，时刻冒号保留。题面先显示“10 米 ＝ □ 厘米”，填 1000 通过。</td></tr>
+<tr><td data-tag="用例">R07 翻题竞态</td><td data-tag="具体操作">未填、填错、只看提示、填对但未提交、检查判对、末题六种状态分别观察。临近自动翻题时手动连点。</td><td data-tag="应观察到的结果">判对后才在右下方显示“下一题”或“查看结果”。错题不跳，计分和换题都只发生一次。</td></tr>
+<tr><td data-tag="用例">R08 记录真实性</td><td data-tag="具体操作">首次求助后退出并刷新，重进订正，再独立做一次。导出旧档、换设备导入，另测损坏档。</td><td data-tag="应观察到的结果">求助记录不被刷新抹除，订正不冒充首次独立答对。独立完成后按规则移出错题，损坏档不覆盖原档。</td></tr>
+<tr><td data-tag="用例">R09 算法与反馈</td><td data-tag="具体操作">第 503 题 702 − 357，先故意在十位借错，再读解法。第 961 题分别提交 2 和 200。</td><td data-tag="应观察到的结果">退位解释包括百位借 1、十位留 9，结果 345。后题正确值 20，两次反馈分别指出十分之一与十倍。</td></tr>
+<tr><td data-tag="用例">R10 学习迁移</td><td data-tag="具体操作">原题算 15 − 3，再给 17 − 5，请学生说明个位与十位怎样处理。最后换成 14 − 7，追问为什么换方法。</td><td data-tag="应观察到的结果">分别记录独立结果、解释和迁移。17 − 5 得 12，14 − 7 得 7。允许合理的不同策略，不从一次答对推断熟练度。</td></tr>
+</tbody></table>
+</section>
+<section id="s9"><h2>附录二　48 个专题的分层对照</h2>
+<p>当前规模为 6 个年级 × 每级 8 个专题 × 每专题 3 组 × 每组 10 题，共 1,440 题。每行题号顺序为基础、进阶、挑战各 10 题。该表是项目约定，不代表通用教材的唯一安排。以能力或数值命名的组，均需列出边界、反例和实际分布。发现课件与表格不符时先核对原教学意图。</p>
+<h3>一年级</h3>
+<table><thead><tr><th>题号与专题</th><th>基础</th><th>进阶</th><th>挑战</th><th>关键判据</th></tr></thead><tbody>
+<tr><td data-tag="题号与专题">1–30 数一数</td><td data-tag="基础">十以内</td><td data-tag="进阶">五个一排</td><td data-tag="挑战">改为四个一排</td><td data-tag="关键判据">只数图中已有的珠子，不把空位当数量。</td></tr>
+<tr><td data-tag="题号与专题">31–60 数的分与合</td><td data-tag="基础">10 以内分解</td><td data-tag="进阶">跨十</td><td data-tag="挑战">十几的分解</td><td data-tag="关键判据">进阶两部分均为一位数、和大于 10。挑战总数为十几。</td></tr>
+<tr><td data-tag="题号与专题">61–90 比大小</td><td data-tag="基础">个位</td><td data-tag="进阶">两位</td><td data-tag="挑战">百以内</td><td data-tag="关键判据">基础两数均为一位数，覆盖大于、小于、等于。</td></tr>
+<tr><td data-tag="题号与专题">91–120 20 以内加法</td><td data-tag="基础">十或十几加几</td><td data-tag="进阶">加至20</td><td data-tag="挑战">凑十进位</td><td data-tag="关键判据">和在 11 至 20。挑战要跨十。</td></tr>
+<tr><td data-tag="题号与专题">121–150 20 以内减法</td><td data-tag="基础">十几减小数目</td><td data-tag="进阶">不退位</td><td data-tag="挑战">破十退位</td><td data-tag="关键判据">被减数为 11 至 20。挑战要退位到个位数。</td></tr>
+<tr><td data-tag="题号与专题">151–180 认识钟表</td><td data-tag="基础">整时</td><td data-tag="进阶">半时</td><td data-tag="挑战">推后半小时</td><td data-tag="关键判据">按针的位置重算，含跨 12 时。</td></tr>
+<tr><td data-tag="题号与专题">181–210 找规律</td><td data-tag="基础">加二</td><td data-tag="进阶">换步长</td><td data-tag="挑战">减数列</td><td data-tag="关键判据">题干说明每次加或减同一个数。</td></tr>
+<tr><td data-tag="题号与专题">211–240 购物小能手</td><td data-tag="基础">十元</td><td data-tag="进阶">二十元</td><td data-tag="挑战">五十元</td><td data-tag="关键判据">找零加标价等于付款，含恰好付清。</td></tr>
+</tbody></table>
+<h3>二年级</h3>
+<table><thead><tr><th>题号与专题</th><th>基础</th><th>进阶</th><th>挑战</th><th>关键判据</th></tr></thead><tbody>
+<tr><td data-tag="题号与专题">241–270 竖式加法</td><td data-tag="基础">不进位</td><td data-tag="进阶">混合</td><td data-tag="挑战">进位</td><td data-tag="关键判据">看个位是否进位，覆盖和为 100。</td></tr>
+<tr><td data-tag="题号与专题">271–300 竖式减法</td><td data-tag="基础">不退位</td><td data-tag="进阶">混合</td><td data-tag="挑战">退位</td><td data-tag="关键判据">看个位是否退位，含整十退位。</td></tr>
+<tr><td data-tag="题号与专题">301–330 乘法口诀</td><td data-tag="基础">较大因数 2 至 4</td><td data-tag="进阶">较大因数 5 至 7</td><td data-tag="挑战">较大因数 8 至 9</td><td data-tag="关键判据">以两个因数中较大者分组。</td></tr>
+<tr><td data-tag="题号与专题">331–360 平均分</td><td data-tag="基础">小除数</td><td data-tag="进阶">中等除数</td><td data-tag="挑战">八和九</td><td data-tag="关键判据">区分求每份数量和求份数。</td></tr>
+<tr><td data-tag="题号与专题">361–390 数的组成</td><td data-tag="基础">数卡</td><td data-tag="进阶">中间缺位</td><td data-tag="挑战">十位增减</td><td data-tag="关键判据">逐位还原，核对零占位。</td></tr>
+<tr><td data-tag="题号与专题">391–420 长度换算</td><td data-tag="基础">米到厘米</td><td data-tag="进阶">反向</td><td data-tag="挑战">复名数</td><td data-tag="关键判据">输入前给出目标单位，复名数先统一单位。</td></tr>
+<tr><td data-tag="题号与专题">421–450 有余数的除法</td><td data-tag="基础">小除数</td><td data-tag="进阶">中除数</td><td data-tag="挑战">较大除数</td><td data-tag="关键判据">余数大于零且小于除数，核对求袋数或求余数。</td></tr>
+<tr><td data-tag="题号与专题">451–480 两步计算</td><td data-tag="基础">加减</td><td data-tag="进阶">减加</td><td data-tag="挑战">括号</td><td data-tag="关键判据">核对括号内先算，不能漏减第二项。</td></tr>
+</tbody></table>
+<h3>三年级</h3>
+<table><thead><tr><th>题号与专题</th><th>基础</th><th>进阶</th><th>挑战</th><th>关键判据</th></tr></thead><tbody>
+<tr><td data-tag="题号与专题">481–510 三位数加减</td><td data-tag="基础">加法</td><td data-tag="进阶">减法（最多退一次）</td><td data-tag="挑战">连续进退</td><td data-tag="关键判据">进阶最多退一次，挑战连续进退位。</td></tr>
+<tr><td data-tag="题号与专题">511–540 多位数乘一位数</td><td data-tag="基础">两位乘一位</td><td data-tag="进阶">三位乘一位</td><td data-tag="挑战">较大数</td><td data-tag="关键判据">拆分后各部分相加等于原因数。</td></tr>
+<tr><td data-tag="题号与专题">541–570 除数是一位数</td><td data-tag="基础">小商</td><td data-tag="进阶">中等商</td><td data-tag="挑战">大商</td><td data-tag="关键判据">商乘除数还原被除数，含商中间有零。</td></tr>
+<tr><td data-tag="题号与专题">571–600 计算经过时间</td><td data-tag="基础">同小时</td><td data-tag="进阶">跨整时</td><td data-tag="挑战">跨一小时以上</td><td data-tag="关键判据">跨整时按 60 分钟，明确同日和午后。</td></tr>
+<tr><td data-tag="题号与专题">601–630 长方形周长</td><td data-tag="基础">读图</td><td data-tag="进阶">较大尺寸</td><td data-tag="挑战">反求宽</td><td data-tag="关键判据">周长单位是长度，反求宽先求半周长。</td></tr>
+<tr><td data-tag="题号与专题">631–660 长方形面积</td><td data-tag="基础">读图</td><td data-tag="进阶">较大尺寸</td><td data-tag="挑战">反求宽</td><td data-tag="关键判据">面积用平方单位，反求宽用长度单位。</td></tr>
+<tr><td data-tag="题号与专题">661–690 认识分数</td><td data-tag="基础">连续涂色</td><td data-tag="进阶">份数增多</td><td data-tag="挑战">分散涂色</td><td data-tag="关键判据">各格等大，挑战至少两处涂色不相连。</td></tr>
+<tr><td data-tag="题号与专题">691–720 质量换算</td><td data-tag="基础">千克到克</td><td data-tag="进阶">吨到千克</td><td data-tag="挑战">复名数</td><td data-tag="关键判据">两个进率分别核对，复名数不漏零。</td></tr>
+</tbody></table>
+<h3>四年级</h3>
+<table><thead><tr><th>题号与专题</th><th>基础</th><th>进阶</th><th>挑战</th><th>关键判据</th></tr></thead><tbody>
+<tr><td data-tag="题号与专题">721–750 认识大数</td><td data-tag="基础">万级</td><td data-tag="进阶">个级连续缺位</td><td data-tag="挑战">含亿级</td><td data-tag="关键判据">进阶个级含连续的零，检查前导占位。</td></tr>
+<tr><td data-tag="题号与专题">751–780 三位数乘两位数</td><td data-tag="基础">乘数 12 至 21</td><td data-tag="进阶">乘数 22 至 31</td><td data-tag="挑战">乘数 32 至 41</td><td data-tag="关键判据">第二因数符合区间，部分积按数位对齐。</td></tr>
+<tr><td data-tag="题号与专题">781–810 除数是两位数</td><td data-tag="基础">除数 12 至 21</td><td data-tag="进阶">除数 22 至 31</td><td data-tag="挑战">除数 32 至 41</td><td data-tag="关键判据">三位数除以两位数，试商并乘回。</td></tr>
+<tr><td data-tag="题号与专题">811–840 运算顺序</td><td data-tag="基础">先乘</td><td data-tag="进阶">括号</td><td data-tag="挑战">三步</td><td data-tag="关键判据">优先级和步数都符合题面。</td></tr>
+<tr><td data-tag="题号与专题">841–870 小数加减</td><td data-tag="基础">加法</td><td data-tag="进阶">减法</td><td data-tag="挑战">混合</td><td data-tag="关键判据">对齐小数点，按要求处理末尾零。</td></tr>
+<tr><td data-tag="题号与专题">871–900 平均数</td><td data-tag="基础">三数</td><td data-tag="进阶">四天阅读</td><td data-tag="挑战">反求一天</td><td data-tag="关键判据">核对总量与份数，不能恒靠抄末数作答。</td></tr>
+<tr><td data-tag="题号与专题">901–930 路程与时间</td><td data-tag="基础">求路程</td><td data-tag="进阶">求速度</td><td data-tag="挑战">求时间</td><td data-tag="关键判据">三种未知量各有对应单位。</td></tr>
+<tr><td data-tag="题号与专题">931–960 读统计图</td><td data-tag="基础">读取</td><td data-tag="进阶">差量</td><td data-tag="挑战">合计</td><td data-tag="关键判据">柱高、标数、日期、题问一致。</td></tr>
+</tbody></table>
+<h3>五年级</h3>
+<table><thead><tr><th>题号与专题</th><th>基础</th><th>进阶</th><th>挑战</th><th>关键判据</th></tr></thead><tbody>
+<tr><td data-tag="题号与专题">961–990 小数乘法</td><td data-tag="基础">一位</td><td data-tag="进阶">两位</td><td data-tag="挑战">三位小数位总数</td><td data-tag="关键判据">核对两个因数共含几位小数。</td></tr>
+<tr><td data-tag="题号与专题">991–1020 小数除法</td><td data-tag="基础">整数作除数</td><td data-tag="进阶">小数除数</td><td data-tag="挑战">更细小数</td><td data-tag="关键判据">两数同倍变化，商不变。</td></tr>
+<tr><td data-tag="题号与专题">1021–1050 等式的性质</td><td data-tag="基础">两边同加或同减</td><td data-tag="进阶">同时除</td><td data-tag="挑战">先减再除</td><td data-tag="关键判据">代回验证，等式两边执行同一合法运算。</td></tr>
+<tr><td data-tag="题号与专题">1051–1080 因数和倍数</td><td data-tag="基础">公因数</td><td data-tag="进阶">公倍数</td><td data-tag="挑战">复杂公因数</td><td data-tag="关键判据">区分最大公因数和最小公倍数。</td></tr>
+<tr><td data-tag="题号与专题">1081–1110 约分</td><td data-tag="基础">公因数二</td><td data-tag="进阶">四或更大</td><td data-tag="挑战">六或更大</td><td data-tag="关键判据">约分后互质，两项同除以同一个非零数。</td></tr>
+<tr><td data-tag="题号与专题">1111–1140 同分母分数加减</td><td data-tag="基础">加法</td><td data-tag="进阶">减法</td><td data-tag="挑战">混合</td><td data-tag="关键判据">分母相同，先算分子再化简。</td></tr>
+<tr><td data-tag="题号与专题">1141–1170 三角形面积</td><td data-tag="基础">读图</td><td data-tag="进阶">较大尺寸</td><td data-tag="挑战">反求高</td><td data-tag="关键判据">底与高对应且垂直，面积除以 2。</td></tr>
+<tr><td data-tag="题号与专题">1171–1200 长方体体积</td><td data-tag="基础">较小边长</td><td data-tag="进阶">较大边长</td><td data-tag="挑战">反求高</td><td data-tag="关键判据">体积用立方单位，反求高用长度单位。</td></tr>
+</tbody></table>
+<h3>六年级</h3>
+<table><thead><tr><th>题号与专题</th><th>基础</th><th>进阶</th><th>挑战</th><th>关键判据</th></tr></thead><tbody>
+<tr><td data-tag="题号与专题">1201–1230 分数乘法</td><td data-tag="基础">小数值</td><td data-tag="进阶">分母变大</td><td data-tag="挑战">约分</td><td data-tag="关键判据">挑战直接相乘后仍需约分。</td></tr>
+<tr><td data-tag="题号与专题">1231–1260 分数除法</td><td data-tag="基础">简单倒数</td><td data-tag="进阶">较大分数</td><td data-tag="挑战">约分</td><td data-tag="关键判据">只翻转除数，挑战乘倒数后仍需约分。</td></tr>
+<tr><td data-tag="题号与专题">1261–1290 化简比</td><td data-tag="基础">整数</td><td data-tag="进阶">大整数</td><td data-tag="挑战">含小数</td><td data-tag="关键判据">最简整数比，两项互质，比号统一。</td></tr>
+<tr><td data-tag="题号与专题">1291–1320 百分数</td><td data-tag="基础">求部分</td><td data-tag="进阶">求百分率</td><td data-tag="挑战">反求总量</td><td data-tag="关键判据">明确单位“1”，区分部分、百分率与总量。</td></tr>
+<tr><td data-tag="题号与专题">1321–1350 圆的周长</td><td data-tag="基础">半径</td><td data-tag="进阶">直径</td><td data-tag="挑战">预留入口</td><td data-tag="关键判据">半径与直径分清，入口长度只扣一次。</td></tr>
+<tr><td data-tag="题号与专题">1351–1380 圆的面积</td><td data-tag="基础">半径</td><td data-tag="进阶">直径</td><td data-tag="挑战">扣除石板</td><td data-tag="关键判据">先求半径，扣减面积单位相同。</td></tr>
+<tr><td data-tag="题号与专题">1381–1410 比例尺</td><td data-tag="基础">图上 1 厘米代表 1 至 3 千米</td><td data-tag="进阶">图上 1 厘米代表 2 至 5 千米</td><td data-tag="挑战">已知实际距离求图上距离</td><td data-tag="关键判据">统一厘米和千米，核对正反方向。</td></tr>
+<tr><td data-tag="题号与专题">1411–1440 三角形内角和</td><td data-tag="基础">固定一角</td><td data-tag="进阶">两角变化</td><td data-tag="挑战">等腰三角形</td><td data-tag="关键判据">三角形内角和为 180°，等腰底角相等。</td></tr>
+</tbody></table>
+</section>
+<section id="end"><h2>结论与签收</h2><p id="sum"></p><p class="tip">系统只做记录完整性提示。逐条核实证据、未测项目及风险后，由负责人作出范围明确的决定。未实测的能力不写成已通过。</p>
+<div class="meta"><label class="wide">问题编号、级别、状态、范围、复测与例外<textarea id="issues"></textarea></label>
+<label>剩余限制及回退方案<textarea id="risk"></textarea></label>
+<label>人工结论与允许分发范围<textarea id="decision"></textarea></label>
+<label class="wide">教研、测试、交付复核人与日期<input id="sign"></label></div>
+<div class="actions"><button id="save2">导出记录</button><button id="paper2">打印 / 存为 PDF</button><button onclick="location.hash='start'">回到开头</button></div></section>
+</div></main>
+<script>
+const $=s=>document.querySelector(s),all=s=>Array.from(document.querySelectorAll(s)),rows=all('article'),meta=all('.meta input,.meta textarea'),fields=r=>Array.from(r.querySelectorAll('select,input,textarea'))
+const text=(s,t)=>$(s).textContent=t
+let todo=[],dirty=false
+function refresh(){
+ todo=[]
+ let ok=0,na=0,fail=0,by={}
+ for(const r of rows){
+  const [scope,n,e,p,note]=fields(r),skip=scope.value==='不适用',ev=note.value.trim()
+  for(const x of [n,e,p])x.disabled=skip
+  const [N,E,P]=[n,e,p].map(x=>x.valueAsNumber),out=r.querySelector('output')
+  let desc='',done=false
+  const g=r.dataset.id[0];by[g]??=[0,0];by[g][1]++
+  if(skip){
+   if(ev){desc='不适用 · 依据待签收';na++;done=true}else desc='缺少不适用依据'
+  }else if([n,e,p].every(x=>!x.value)){desc='未测 · 请填总数、已测数和通过数'}
+  else if(![N,E,P].every(Number.isSafeInteger)||N<1||P<0||P>E||E>N)desc='请核对整数。总数 ≥ 已测 ≥ 通过 ≥ 0，总数至少为 1。'
+  else{
+   const pct=(x,y)=>!y?'未测':x===y?'100%':x/y>=0.9995?'未满 100%':(100*x/y).toFixed(1)+'%'
+   desc='覆盖率 '+pct(E,N)+'　通过率 '+pct(P,E)+'　失败 '+(E-P)+'　未测 '+(N-E)
+   if(P<E)fail++
+   if(!ev)desc+='　缺少证据'
+   else if(N===P){ok++;done=true}
+  }
+  if(done)by[g][0]++;else todo.push(r)
+  out.textContent=desc;out.className=done?'ok':(desc.startsWith('未测')?'':'warn')
+ }
+ const base=meta.slice(0,5).every(x=>x.value.trim())
+ const status=fail?'存在失败项':todo.length||!base?'验收记录未完整':ok?'待人工复核签收':'没有适用记录'
+ const counts='共 '+rows.length+' 项　合格记录 '+ok+'　不适用 '+na+'　待处理 '+todo.length+(base?'':'　送验信息待补')
+ text('#state',status);text('#count',counts);text('#sum',status+'。'+counts)
+ text('#by','记录完整项（含不适用） '+Object.entries(by).map(([k,v])=>k+' '+v[0]+'/'+v[1]).join(' · '))
+}
+function collect(){
+ return {schema:'courseware-qa-1',metadata:Object.fromEntries(meta.map(x=>[x.id,x.value])),records:Object.fromEntries(rows.map(r=>[r.dataset.id,fields(r).map(x=>x.value)]))}
+}
+function save(){
+ const blob=new Blob([JSON.stringify(collect(),null,2)],{type:'application/json'})
+ const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='课件验收记录-'+new Date().toISOString().slice(0,10)+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)
+ dirty=false;text('#info','已请求下载 JSON 记录。关闭前请确认文件已保存。')
+}
+$('#save').onclick=$('#save2').onclick=save
+$('#paper').onclick=$('#paper2').onclick=()=>window.print()
+$('#find').onclick=()=>{let target=meta.slice(0,5).find(x=>!x.value.trim())||todo[0]||$('#end');target.scrollIntoView({block:'center'});if(target.tagName!=='ARTICLE')target.focus()}
+$('#load').onclick=()=>$('#file').click()
+$('#file').onchange=async function(){
+ if(!this.files.length)return
+ try{
+  const d=JSON.parse(await this.files[0].text())
+  if(d.schema!=='courseware-qa-1'||!meta.every(x=>typeof d.metadata[x.id]==='string')||!rows.every(r=>{let a=d.records[r.dataset.id];return Array.isArray(a)&&a.length===5&&a.every(x=>typeof x==='string')&&['必测','不适用'].includes(a[0])}))throw Error()
+  if((dirty||meta.some(x=>x.value))&&!confirm('导入会替换当前表单。已保存需要保留的记录吗？'))return
+  meta.forEach(x=>x.value=d.metadata[x.id]);rows.forEach(r=>fields(r).forEach((x,i)=>x.value=d.records[r.dataset.id][i]));dirty=false;refresh();text('#info','已导入，请确认项目范围及版本。')
+ }catch{text('#info','无法读取该记录，原表单已保留。')}finally{this.value=''}
+}
+document.addEventListener('input',e=>{if(e.target.id==='file')return;dirty=true;refresh()})
+window.addEventListener('beforeunload',e=>{if(dirty){e.preventDefault();e.returnValue=''}})
+window.addEventListener('beforeprint',()=>{
+ for(const x of [...meta,...rows.flatMap(fields)]){
+ let s=x.nextElementSibling
+ if(!s||!s.classList.contains('print')){s=document.createElement('div');s.className='print';x.after(s)}
+ s.textContent=x.disabled?'—':x.value
+ }
+})
+refresh()
+</script></html>
