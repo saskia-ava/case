@@ -906,6 +906,79 @@ body[data-state=fight] .enemy{bottom:calc(3% + 68px);right:var(--edge);transform
 .dispatchTitle{display:block;font-size:1.08em;color:#ffb16a;margin-bottom:4px}
 .planHead b{color:#ffb16a;letter-spacing:.06em}
 #radar span{white-space:nowrap}
+
+/* Persistent field information stays clear of the central aiming / quiz area. */
+#fieldBrief{position:absolute;left:var(--edge);top:calc(5vh + 58px);width:284px;pointer-events:none;--signal:#ffac64;--ok:#72ead4}
+#fieldPlan{background:linear-gradient(105deg,#071722f5,#0a202be6);color:#f4f8fa;border:1px solid #97b7c466;border-top:2px solid var(--signal);padding:9px 11px 8px;font-size:14px;line-height:1.38;box-shadow:0 4px 13px #01141f36;font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
+#fieldPlan.canLeave{--signal:var(--ok)}
+#fieldPlan header,#fieldPlan div,#fieldPlan span{display:flex;align-items:center}
+#fieldPlan header,#fieldPlan .essentials{justify-content:space-between}
+#fieldPlan header b{font-size:1.07em;letter-spacing:.035em}
+#fieldPlan small{font-size:.92em;color:var(--signal)}
+#fieldPlan .essentials{padding:7px 0;margin-bottom:4px;border-bottom:1px solid #b6dfef35}
+#fieldPlan .pathLine{gap:.86em;line-height:1.9}
+#fieldPlan .pathLine b{color:#c0d1db;font-weight:700}
+#fieldPlan .chosen b{color:#90ccff}
+#fieldPlan .chosen{box-shadow:inset 3px 0 #71bdff;margin-inline:-11px;padding-inline:11px;background:#3587b52e}
+#fieldPlan .unlocked b,#fieldPlan .satisfied{color:var(--ok)}
+#fieldPlan .reserve{color:#ffb077}
+#fieldPlan span{gap:.32em}
+#fieldPlan i{display:grid;place-items:center;width:.85em;height:.85em;border:1px solid #9bb5c1;border-radius:2px;font:900 1em/1 system-ui}
+#fieldPlan .satisfied i{border:none;background:var(--ok);color:#071c24;line-height:.8}
+#fieldBrief #endurance{position:relative;top:auto;left:0;margin-top:6px}
+body[data-state=map] .mission{width:max-content;min-width:206px;padding-inline:14px;white-space:nowrap}
+body[data-state=map] .mission em{font-style:normal;color:#ffad65}
+body[data-state=map] .mission .canLeave em{color:#72ead4}
+@media(max-width:1000px),(max-height:620px){
+ #fieldBrief{width:238px}
+ #fieldPlan{font-size:12px;padding:6px 8px}
+ #fieldPlan .chosen{margin-inline:-8px;padding-inline:8px}
+ #fieldPlan .essentials{padding:4px 0;margin-bottom:3px}
+ #fieldPlan .pathLine{gap:.65em;line-height:1.75}
+ body[data-state=map] .mission{min-width:160px;padding-inline:8px;font-size:13px}
+}
+@media(max-aspect-ratio:87/100){
+ #fieldBrief,#radar{top:149px}
+ #fieldBrief{width:min(248px,calc(75vw - 2 * var(--edge) - 8px))}
+ #fieldPlan{font-size:clamp(11px,3.12vw,13px)}
+ #heading{top:122px}
+ body[data-state=map] .mission{top:52px;left:50%;padding-block:4px;font-size:14px}
+}
+@media(max-width:365px){
+ #fieldBrief{left:8px;width:calc(75vw - 21px)}
+ #radar{right:8px}
+ #fieldPlan .pathLine{gap:.48em}
+ #fieldPlan header b{letter-spacing:0}
+}
+@media(max-height:560px) and (orientation:landscape){
+ #fieldBrief{top:62px;width:222px}
+ #fieldPlan{font-size:11.5px;padding-block:4px}
+ #fieldPlan .pathLine{line-height:1.6}
+ #fieldBrief #endurance{padding:2px 0 5px;margin-top:3px}
+ body[data-state=map] .mission{min-width:0;font-size:12px;letter-spacing:0}
+}
+
+@media(max-height:365px) and (orientation:landscape){
+ #fieldBrief #endurance{position:fixed;left:50%;transform:translateX(-50%);top:85px}
+ #radar{width:82px}
+}
+@media(min-height:521px) and (max-height:560px) and (orientation:landscape){
+ body[data-state=map] #bar{top:8px}
+ body[data-state=map] .mission{padding-block:4px}
+ #heading{top:60px}
+}
+@media(max-width:780px) and (min-aspect-ratio:87/100){
+ body[data-state=map] .mission{left:45%;padding-inline:5px;font-size:12px;letter-spacing:0}
+ #heading:before,#heading:after{display:none}
+ body[data-state=map] .status>div{flex-direction:column;justify-content:center;gap:0;min-width:27px}
+ body[data-state=map] .stat.status{padding-inline:5px;gap:5px}
+ body[data-state=map] #inventory kbd{display:none}
+}
+@media(max-width:675px) and (min-height:561px) and (min-aspect-ratio:87/100){
+ #fieldBrief,#radar{top:116px}
+ body[data-state=map] .mission{padding-block:5px}
+ #heading{top:84px}
+}
 </style>
 <body>
 <div id="sky"></div><canvas id="world"></canvas><div id="poster"></div><div id="veil"></div>
@@ -3160,7 +3233,7 @@ function fieldUpdate(dt){
  prompt.hidden=!text
  if(text&&prompt.dataset.txt!==text){prompt.innerHTML='<kbd>E</kbd>'+text;prompt.dataset.txt=text}
  prompt.style.setProperty('--pct',seek?100*seek.elapsed/seek.duration+'%':'0%')
- const dest=exits[trackedExit>=0?trackedExit:northReady&&(!west||distance(me,exits[1])<distance(me,exits[0]))?1:0]
+ const side=suggestExit(),dest=exits[side]
  const east=dest.x-me.x,north=me.z-dest.z
  const direction=['东','东北','北','西北','西','西南','南','东南'][(Math.round(Math.atan2(north,east)*4/PI)+8)%8]
  const exit=seek?.exit>=0?seek.o:near
@@ -3175,9 +3248,9 @@ function fieldUpdate(dt){
  }else if(seek)message='移动可取消'
  else if(near)message=near.open?'已搜索 · 可回看单词':near.idx===7&&!card?'需要西侧仓库的门禁卡':collectible[near.idx][0]+(near.sector===1?' · 高危':'')+' · 备弹 +'+ammoYield(near)
  else if(nearest)message=nearest.idx===7&&!card?'发现保险箱 · 需要门禁卡':'发现补给 · 靠近物资箱'
- else if(trackedExit>=0&&exitBlock(trackedExit))message=count<minCaches?'继续搜集橙色物资箱':'查看任务地图定位目标'
+ else if(trackedExit>=0&&exitBlock(trackedExit))message=!exitBlock(1-trackedExit)?exits[1-trackedExit].name+'已可撤离':'任务地图可切换跟踪路线'
  else if(west||northReady)message=dest.name+'　'+direction+' '+Math.round(distance(me,dest))+' m'
- else message=explorationTip()
+ else message='在任务地图点选路线可跟踪'
  if(!near&&!nearest&&!seek&&!alertness&&scanBox&&!scanBox.open){
   const a=wrapAngle(towards(scanBox)-bearing)
   message=(a<-.2?'◀ ':a>.2?'▶ ':'↑ ')+'侦察标记　'+Math.ceil(distance(me,scanBox))+' m'
@@ -3193,10 +3266,7 @@ function fieldUpdate(dt){
  if(hint.textContent!==message)hint.textContent=message
  hint.classList.toggle('alert',alertness>0||short||pad>=0&&(!!exitBlock(pad)||loaded+belt.ammo<tasksPerEvent()))
  scan.style.width=alertness*100+'%'
- const status=short?'搜箱补弹':west&&northReady?'两处可撤':west?'西侧可撤':northReady?'北侧可撤':count<minCaches?'至少 3 箱':'地图查条件'
- const msg=trackedExit<0?(!count?operation.name:regions[zone])+'<span>已搜 '+count+' / '+cases.length+'　·　'+status+'</span>':
-  '<b class="trackedStep">'+trackedStep()+'</b><span>'+regions[zone]+' · 已搜 '+count+(count<minCaches?' / '+minCaches:'')+' 箱</span>'
- if(nextMsg!==msg){$('.mission').innerHTML=msg;nextMsg=msg}
+ updateFieldPlan(pad,side)
  let marker=$('#marker')
  marker.hidden=!nearest||!!near
  if(nearest&&!near)locateBox(marker,nearest)
@@ -3315,13 +3385,14 @@ function showAtlas(){
   if(i>=0)select(i)
  }
  paintMap(chart,true)
- $('#close').onclick=()=>{layer.remove();paused=visor=false}
+ $('#close').onclick=()=>{layer.remove();paused=visor=false;updateFieldPlan(exits.indexOf(near))}
 }
 function fieldUI(){
  clearMotion();nextMsg='';near=null
  setMode('map');look('map',760);locked=false
  hud(sites[site].name,'正在定位')
- main.innerHTML='<button id="radar" aria-label="查看任务地图"><canvas width="520" height="520"></canvas><i>北</i><span>任务地图 <kbd>M</kbd></span></button><div id="fieldLine"><span id="fieldHint">靠近橙色箱子搜查</span><i id="scan"></i></div><div id="endurance" hidden><span></span><i></i></div><div id="stick"><div id="thumb"></div></div><button class="primary" id="interact" hidden></button><span class="guide">WASD 移动 · 拖动转向 · Shift 冲刺 · E 交互 · R 换弹</span><div id="heading"></div><div id="reticle" aria-hidden="true"></div><div id="turnGuide">滑动转向</div>'
+ main.innerHTML='<button id="radar" aria-label="查看任务地图"><canvas width="520" height="520"></canvas><i>北</i><span>任务地图 <kbd>M</kbd></span></button><div id="fieldLine"><span id="fieldHint">靠近橙色箱子搜查</span><i id="scan"></i></div><div id="fieldBrief"><section id="fieldPlan" aria-label="撤离任务进度"></section><div id="endurance" hidden><span></span><i></i></div></div><div id="stick"><div id="thumb"></div></div><button class="primary" id="interact" hidden></button><span class="guide">WASD 移动 · 拖动转向 · Shift 冲刺 · E 交互 · R 换弹</span><div id="heading"></div><div id="reticle" aria-hidden="true"></div><div id="turnGuide">滑动转向</div>'
+ zone=zoneOf(me);updateFieldPlan()
  mountAmmo()
  if(!loaded&&belt.ammo)startSwap(true)
  acts.innerHTML='<button id="marker" aria-label="靠近发现的物资" hidden></button>'
@@ -3981,7 +4052,16 @@ function locateBox(marker,b){
  const edge=back||Math.abs(loc.x)>.87
  const x=edge?(off<0?.089:.911):clamp(.5+loc.x*.5,.086,.914)
  const y=edge?.483:clamp(.5-loc.y*.5,.369,.69)
- marker.style.left=x*W+'px';marker.style.top=y*H+'px'
+ // Keep the clickable distance tag below the two side panels, also when
+ // the player tilts down on a short screen. Cache only static geometry.
+ const size=W+'x'+H+':'+$('#endurance').hidden
+ if(marker._layout!==size){
+  marker._layout=size
+  marker._panels=['#fieldBrief','#radar'].map(id=>$(id).getBoundingClientRect())
+ }
+ let top=y*H
+ for(const r of marker._panels)if(x*W>=r.left-37&&x*W<=r.right+37)top=Math.max(top,r.bottom+(H<=560?31:38))
+ marker.style.left=x*W+'px';marker.style.top=top+'px'
  marker.textContent=(edge&&off<0?'◀ ':'')+Math.ceil(distance(me,b))+' m'+(edge&&off>=0?' ▶':'')
  marker._object=b
 }
@@ -4433,6 +4513,80 @@ function exitPlan(){
   line(0)+line(1)+
   '<div class="planFoot">'+tick(!defenseShortfall(),supply)+'<span id="trackHelp" aria-live="polite">'+trackHelp()+'</span></div></section>'+
   '<div class="mapRewards"><b>撤离加奖</b><div>'+contractText()+'</div><div>'+(explorationCash()?'✓ ':'')+'西、东、北各搜一箱　'+[card,power,northSearched()].filter(Boolean).length+'/3 · +'+explorationReward+'</div></div>'
+}
+
+// Field checklist uses the same predicates as the pads. A suggested route
+// never writes trackedExit, so either exit remains usable at all times.
+const fieldGoals={
+ card:['西侧取卡','去西侧搜箱取卡'],power:['东侧供电','去东侧搜箱供电'],
+ patrol:['击退1组巡逻','击退一组巡逻机'],north:['北侧搜箱','去北侧搜一箱'],
+ westBridge:['横穿西桥','从西桥走到对岸'],eastBridge:['横穿东桥','从东桥走到对岸'],
+ westPair:['西港','去西港搜箱'],northPair:['北港','去北港搜箱'],
+ freight160:['货值','搜高价值物资'],freight220:['货值','搜高价值物资'],
+ bridgeGuard:['清除桥南巡逻','击退货桥南口巡逻'],safe:['开保险箱','开北侧保险箱'],
+ millW:['校准西机','在西机圈内停2秒'],millE:['校准东机','在东机圈内停2秒'],millN:['校准北机','在北机圈内停2秒']
+}
+function objectiveLine(id){
+ const [,read,total]=goals[id]
+ let text=fieldGoals[id][0]
+ if(total)text+=' '+read()+'/'+total+(id.endsWith('Pair')?'箱':'')
+ if(id==='safe'&&!card)text='取卡开保险箱'
+ if(calibrating?.id===id)text+=' '+Math.floor(calibration*10)*5+'%'
+ return fieldTickMark(achieved(id),text)
+}
+function fieldTickMark(ok,text){
+ return '<span class="'+(ok?'satisfied':'pending')+'"><i>'+(ok?'✓':'')+'</i>'+text+'</span>'
+}
+function suggestExit(){
+ if(trackedExit>=0)return trackedExit
+ const score=path=>path.reduce((n,id)=>{
+  const [,read,total]=goals[id]
+  return n+Math.min(1,read()/(total||1))
+ },0)/path.length
+ const [west,north]=operation.paths.map(score)
+ if(west===1&&north===1)return +(distance(me,exits[1])<distance(me,exits[0]))
+ return +(north>west)
+}
+function fieldDirective(i,pad){
+ const target=operation.paths[i].find(id=>!achieved(id))
+ const remaining=minCaches-count
+ if(seek)return seek.exit>=0?'保持原地，接通撤离':'正在搜查物资箱'
+ if(calibrating)return calibrating.name+'校准中，留在圈内'
+ if(pad>=0&&!exitBlock(pad))return '在'+exits[pad].name+'呼叫撤离'
+ if(defenseShortfall())return '搜箱补弹 · 还缺 '+defenseShortfall()+' 发'
+ if(!count&&trackedExit<0)return '先搜橙色物资箱'
+ if(!bag.length&&count)return '搜箱并保留一件物资'
+ if(target==='safe'&&!card)return '去西侧搜箱取卡'
+ if(target?.startsWith('freight'))return '搜箱再攒 '+(goals[target][2]-freight())+' 货值'
+ if(target)return fieldGoals[target][1]
+ if(remaining>0)return '再搜 '+remaining+' 个不同的箱子'
+ return '前往'+exits[i].name+'撤离'
+}
+function updateFieldPlan(pad=-1,side=suggestExit()){
+ const panel=$('#fieldPlan')
+ if(!panel)return
+ const need=tasksPerEvent(),short=defenseShortfall(),have=loaded+belt.ammo
+ const atExit=pad>=0&&!exitBlock(pad)
+ const ready=atExit||!exitBlock(side)
+ const lead=seek||calibrating?'进行中':atExit?'可撤离':trackedExit>=0?routeName(side):ready?'可撤离':!count||short||!bag.length?'下一步':'建议'+routeName(side)
+ const task=fieldDirective(side,pad)
+ const msg='<b class="'+(trackedExit>=0?'trackedStep':'nextTask')+(ready?' canLeave':'')+'"><em>'+lead+'</em> · '+task+'</b><span>'+sites[site].name+'　/　'+regions[zone]+'</span>'
+ if(nextMsg!==msg){$('.mission').innerHTML=msg;nextMsg=msg}
+ // Position, turn and frame time do not normally change the checklist.
+ const key=[operation.name,trackedExit,count,!!bag.length,short,have<need,card,power,cleared,
+  checkpoint.size,calibrating?.id,Math.floor(calibration*10),...operation.paths.flat().map(id=>goals[id][1]())].join('|')
+ if(panel._key===key)return
+ panel._key=key
+ const available=operation.paths.map((_,i)=>!exitBlock(i))
+ const title=available.every(Boolean)?'两线均可撤':available.some(Boolean)?routeName(+available[1])+'可撤':trackedExit>=0?routeName(side)+'跟踪中':'任选一线'
+ const ammo=short?'缺'+short+'发':have<need?'需补给':'弹药充足'
+ const shared=fieldTickMark(count>=minCaches,'搜箱 '+Math.min(count,minCaches)+'/'+minCaches)+fieldTickMark(!!bag.length,'携带物资')+
+  (have<need?'<strong class="reserve">'+ammo+'</strong>':fieldTickMark(true,ammo))
+ const html='<header><b>撤离任务　'+operation.name+'</b><small>'+title+'</small></header>'+
+  '<div class="essentials">'+shared+'</div>'+operation.paths.map((path,i)=>
+   '<div class="pathLine'+(trackedExit===i?' chosen':'')+(available[i]?' unlocked':'')+'"><b>'+routeName(i)+'</b>'+path.map(objectiveLine).join('')+'</div>').join('')
+ panel.classList.toggle('canLeave',available.some(Boolean))
+ panel.innerHTML=html
 }
 
 let armor=60,belt={},scanBox=null,cleared=0
